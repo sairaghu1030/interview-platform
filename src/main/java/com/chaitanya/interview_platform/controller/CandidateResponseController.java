@@ -16,6 +16,11 @@ public class CandidateResponseController {
         this.service = service;
     }
 
+    @GetMapping("/test")
+    public String test() {
+        return "Response API Working";
+    }
+
     @PostMapping
     public CandidateResponse submitResponse(
             @RequestBody CandidateResponse response) {

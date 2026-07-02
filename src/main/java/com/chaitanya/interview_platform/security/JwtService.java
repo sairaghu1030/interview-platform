@@ -1,5 +1,6 @@
 package com.chaitanya.interview_platform.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
@@ -11,7 +12,7 @@ import java.util.Date;
 public class JwtService {
 
     private static final String SECRET_KEY =
-            "MyVerySecretKeyForInterviewPlatformProject2026SecureKey";
+            "MyVerySecretKeyForInterviewPlatformProject2026SecureKey123456";
 
     private final SecretKey key =
             Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
@@ -24,10 +25,22 @@ public class JwtService {
                 .expiration(
                         new Date(
                                 System.currentTimeMillis()
-                                        + 1000 * 60 * 60 * 24
+                                        + 1000L * 60 * 60 * 24
                         )
                 )
                 .signWith(key)
                 .compact();
+    }
+
+    public String extractEmail(String token) {
+
+        Claims claims =
+                Jwts.parser()
+                        .verifyWith(key)
+                        .build()
+                        .parseSignedClaims(token)
+                        .getPayload();
+
+        return claims.getSubject();
     }
 }

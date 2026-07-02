@@ -14,16 +14,21 @@ public class Result {
 
     private int totalScore;
 
+    @Column(columnDefinition = "TEXT")
+    private String report;
+
     public Result() {
     }
 
     public Result(Long id,
                   String candidateName,
-                  int totalScore) {
+                  int totalScore,
+                  String report) {
 
         this.id = id;
         this.candidateName = candidateName;
         this.totalScore = totalScore;
+        this.report = report;
     }
 
     public Long getId() {
@@ -48,5 +53,13 @@ public class Result {
 
     public void setTotalScore(int totalScore) {
         this.totalScore = totalScore;
+    }
+
+    public String getReport() {
+        return report;
+    }
+
+    public void setReport(String report) {
+        this.report = report;
     }
 }

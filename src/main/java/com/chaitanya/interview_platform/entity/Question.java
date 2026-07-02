@@ -1,5 +1,5 @@
 package com.chaitanya.interview_platform.entity;
-
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -16,6 +16,7 @@ public class Question {
 
     private int marks;
 
+    @JsonBackReference
     @ManyToOne
     @JoinColumn(name = "interview_id")
     private Interview interview;

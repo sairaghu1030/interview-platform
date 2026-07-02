@@ -1,5 +1,5 @@
 package com.chaitanya.interview_platform.entity;
-
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import java.util.List;
 
@@ -17,6 +17,7 @@ public class Interview {
 
     private int durationMinutes;
 
+    @JsonManagedReference
     @OneToMany(mappedBy = "interview")
     private List<Question> questions;
 

@@ -12,10 +12,18 @@ public class CandidateResponse {
 
     private String candidateName;
 
+    private String email;
+
     @Column(length = 5000)
     private String answer;
 
     private Integer score;
+
+    @Column(length = 3000)
+    private String feedback;
+
+    @Column(length = 10000)
+    private String report;
 
     @ManyToOne
     @JoinColumn(name = "question_id")
@@ -36,6 +44,14 @@ public class CandidateResponse {
         this.candidateName = candidateName;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getAnswer() {
         return answer;
     }
@@ -50,6 +66,22 @@ public class CandidateResponse {
 
     public void setScore(Integer score) {
         this.score = score;
+    }
+
+    public String getFeedback() {
+        return feedback;
+    }
+
+    public void setFeedback(String feedback) {
+        this.feedback = feedback;
+    }
+
+    public String getReport() {
+        return report;
+    }
+
+    public void setReport(String report) {
+        this.report = report;
     }
 
     public Question getQuestion() {

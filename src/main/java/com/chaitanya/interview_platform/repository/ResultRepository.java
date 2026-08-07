@@ -9,4 +9,7 @@ public interface ResultRepository extends JpaRepository<Result, Long> {
 
     List<Result> findAllByOrderByTotalScoreDesc();
 
+    List<Result> findByStatus(String status);
+
+    long countByStatus(String status);
 }

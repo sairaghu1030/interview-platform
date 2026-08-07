@@ -1,6 +1,7 @@
 package com.chaitanya.interview_platform.security;
 
 import com.chaitanya.interview_platform.repository.UserRepository;
+import io.jsonwebtoken.ExpiredJwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -45,56 +46,73 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
 
-        String token =
-                authHeader.substring(7);
+        try {
 
-        String email =
-                jwtService.extractEmail(token);
+            String token =
+                    authHeader.substring(7);
 
-        System.out.println("JWT EMAIL = " + email);
-
-        var user =
-                userRepository.findByEmail(email);
-
-        if (user.isPresent()) {
-
-            UsernamePasswordAuthenticationToken authentication =
-                    new UsernamePasswordAuthenticationToken(
-                            email,
-                            null,
-                            List.of(
-                                    new SimpleGrantedAuthority(
-                                            "ROLE_" +
-                                                    user.get().getRole()
-                                    )
-                            )
-                    );
+            String email =
+                    jwtService.extractEmail(token);
 
             System.out.println(
-                    "ROLE FROM DB = " +
-                            user.get().getRole()
+                    "JWT EMAIL = " + email
             );
+
+            var user =
+                    userRepository.findByEmail(email);
+
+            if (user.isPresent()) {
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                email,
+                                null,
+                                List.of(
+                                        new SimpleGrantedAuthority(
+                                                "ROLE_" +
+                                                        user.get().getRole()
+                                        )
+                                )
+                        );
+
+                SecurityContextHolder
+                        .getContext()
+                        .setAuthentication(
+                                authentication
+                        );
+
+                System.out.println(
+                        "AUTHENTICATION SET SUCCESSFULLY"
+                );
+
+            } else {
+
+                System.out.println(
+                        "USER NOT FOUND IN DATABASE"
+                );
+            }
+
+        } catch (ExpiredJwtException e) {
 
             System.out.println(
-                    "AUTHORITIES = " +
-                            authentication.getAuthorities()
+                    "JWT TOKEN EXPIRED"
             );
 
-            SecurityContextHolder
-                    .getContext()
-                    .setAuthentication(authentication);
+            SecurityContextHolder.clearContext();
+
+        } catch (Exception e) {
 
             System.out.println(
-                    "AUTHENTICATION SET SUCCESSFULLY"
+                    "JWT ERROR: " +
+                            e.getMessage()
             );
 
-        } else {
-
-            System.out.println(
-                    "USER NOT FOUND IN DATABASE"
-            );
+            SecurityContextHolder.clearContext();
         }
 
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(
+                request,
+                response
+        );
     }
 }

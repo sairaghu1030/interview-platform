@@ -7,6 +7,8 @@ import org.springframework.stereotype.Service;
 
 import javax.crypto.SecretKey;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 @Service
 public class JwtService {
@@ -15,13 +17,29 @@ public class JwtService {
             "MyVerySecretKeyForInterviewPlatformProject2026SecureKey123456";
 
     private final SecretKey key =
-            Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
+            Keys.hmacShaKeyFor(
+                    SECRET_KEY.getBytes()
+            );
 
-    public String generateToken(String email) {
+    public String generateToken(
+            String email,
+            String role
+    ) {
+
+        Map<String, Object> claims =
+                new HashMap<>();
+
+        claims.put(
+                "role",
+                role
+        );
 
         return Jwts.builder()
+                .claims(claims)
                 .subject(email)
-                .issuedAt(new Date())
+                .issuedAt(
+                        new Date()
+                )
                 .expiration(
                         new Date(
                                 System.currentTimeMillis()
@@ -32,15 +50,59 @@ public class JwtService {
                 .compact();
     }
 
-    public String extractEmail(String token) {
+    public String extractEmail(
+            String token
+    ) {
 
         Claims claims =
-                Jwts.parser()
-                        .verifyWith(key)
-                        .build()
-                        .parseSignedClaims(token)
-                        .getPayload();
+                extractAllClaims(
+                        token
+                );
 
         return claims.getSubject();
+    }
+
+    public String extractRole(
+            String token
+    ) {
+
+        Claims claims =
+                extractAllClaims(
+                        token
+                );
+
+        return claims.get(
+                "role",
+                String.class
+        );
+    }
+
+    public boolean isTokenValid(
+            String token
+    ) {
+
+        try {
+
+            extractAllClaims(
+                    token
+            );
+
+            return true;
+
+        } catch (Exception e) {
+
+            return false;
+        }
+    }
+
+    private Claims extractAllClaims(
+            String token
+    ) {
+
+        return Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 }

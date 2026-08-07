@@ -14,6 +14,8 @@ public class CandidateResponse {
 
     private String email;
 
+    private String interviewTitle;
+
     @Column(length = 5000)
     private String answer;
 
@@ -28,6 +30,10 @@ public class CandidateResponse {
     @ManyToOne
     @JoinColumn(name = "question_id")
     private Question question;
+
+    @ManyToOne
+    @JoinColumn(name = "session_id")
+    private InterviewSession interviewSession;
 
     public CandidateResponse() {
     }
@@ -50,6 +56,14 @@ public class CandidateResponse {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getInterviewTitle() {
+        return interviewTitle;
+    }
+
+    public void setInterviewTitle(String interviewTitle) {
+        this.interviewTitle = interviewTitle;
     }
 
     public String getAnswer() {
@@ -90,5 +104,16 @@ public class CandidateResponse {
 
     public void setQuestion(Question question) {
         this.question = question;
+    }
+
+    public InterviewSession getInterviewSession() {
+        return interviewSession;
+    }
+
+    public void setInterviewSession(
+            InterviewSession interviewSession
+    ) {
+        this.interviewSession =
+                interviewSession;
     }
 }

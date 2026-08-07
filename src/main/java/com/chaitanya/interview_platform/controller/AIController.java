@@ -7,11 +7,14 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/ai")
+@CrossOrigin(origins = "*")
 public class AIController {
 
     private final AIService aiService;
 
-    public AIController(AIService aiService) {
+    public AIController(
+            AIService aiService
+    ) {
         this.aiService = aiService;
     }
 
@@ -22,6 +25,19 @@ public class AIController {
 
         return aiService.askGemini(
                 request.getPrompt()
+        );
+    }
+
+    @PostMapping("/generate-interview-questions")
+    public String generateInterviewQuestions(
+            @RequestBody GenerateInterviewRequest request
+    ) {
+
+        return aiService.generateInterviewQuestions(
+                request.getRole(),
+                request.getTechnology(),
+                request.getLevel(),
+                request.getCount()
         );
     }
 }

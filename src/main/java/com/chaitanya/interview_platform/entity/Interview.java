@@ -1,6 +1,8 @@
 package com.chaitanya.interview_platform.entity;
+
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
+
 import java.util.List;
 
 @Entity
@@ -18,17 +20,23 @@ public class Interview {
     private int durationMinutes;
 
     @JsonManagedReference
-    @OneToMany(mappedBy = "interview")
+    @OneToMany(
+            mappedBy = "interview",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
     private List<Question> questions;
 
     public Interview() {
     }
 
-    public Interview(Long id,
-                     String title,
-                     String description,
-                     int durationMinutes,
-                     List<Question> questions) {
+    public Interview(
+            Long id,
+            String title,
+            String description,
+            int durationMinutes,
+            List<Question> questions
+    ) {
         this.id = id;
         this.title = title;
         this.description = description;

@@ -1,4 +1,5 @@
 package com.chaitanya.interview_platform.entity;
+
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
@@ -10,11 +11,17 @@ public class Question {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(columnDefinition = "TEXT")
     private String questionText;
 
+    @Column(columnDefinition = "TEXT")
     private String expectedAnswer;
 
     private int marks;
+
+    private String category;
+
+    private String difficulty;
 
     @JsonBackReference
     @ManyToOne
@@ -24,15 +31,21 @@ public class Question {
     public Question() {
     }
 
-    public Question(Long id,
-                    String questionText,
-                    String expectedAnswer,
-                    int marks,
-                    Interview interview) {
+    public Question(
+            Long id,
+            String questionText,
+            String expectedAnswer,
+            int marks,
+            String category,
+            String difficulty,
+            Interview interview
+    ) {
         this.id = id;
         this.questionText = questionText;
         this.expectedAnswer = expectedAnswer;
         this.marks = marks;
+        this.category = category;
+        this.difficulty = difficulty;
         this.interview = interview;
     }
 
@@ -40,7 +53,9 @@ public class Question {
         return id;
     }
 
-    public void setId(Long id) {
+    public void setId(
+            Long id
+    ) {
         this.id = id;
     }
 
@@ -48,7 +63,9 @@ public class Question {
         return questionText;
     }
 
-    public void setQuestionText(String questionText) {
+    public void setQuestionText(
+            String questionText
+    ) {
         this.questionText = questionText;
     }
 
@@ -56,7 +73,9 @@ public class Question {
         return expectedAnswer;
     }
 
-    public void setExpectedAnswer(String expectedAnswer) {
+    public void setExpectedAnswer(
+            String expectedAnswer
+    ) {
         this.expectedAnswer = expectedAnswer;
     }
 
@@ -64,15 +83,39 @@ public class Question {
         return marks;
     }
 
-    public void setMarks(int marks) {
+    public void setMarks(
+            int marks
+    ) {
         this.marks = marks;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public void setCategory(
+            String category
+    ) {
+        this.category = category;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
+    }
+
+    public void setDifficulty(
+            String difficulty
+    ) {
+        this.difficulty = difficulty;
     }
 
     public Interview getInterview() {
         return interview;
     }
 
-    public void setInterview(Interview interview) {
+    public void setInterview(
+            Interview interview
+    ) {
         this.interview = interview;
     }
 }

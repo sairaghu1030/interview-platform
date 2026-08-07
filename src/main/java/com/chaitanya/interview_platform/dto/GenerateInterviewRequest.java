@@ -2,23 +2,51 @@ package com.chaitanya.interview_platform.dto;
 
 public class GenerateInterviewRequest {
 
-    private String skill;
+    private String role;
 
-    private Long interviewId;
+    private String technology;
 
-    public String getSkill() {
-        return skill;
+    private String level;
+
+    private Integer count;
+
+    public String getRole() {
+        return role;
     }
 
-    public void setSkill(String skill) {
-        this.skill = skill;
+    public void setRole(
+            String role
+    ) {
+        this.role = role;
     }
 
-    public Long getInterviewId() {
-        return interviewId;
+    public String getTechnology() {
+        return technology;
     }
 
-    public void setInterviewId(Long interviewId) {
-        this.interviewId = interviewId;
+    public void setTechnology(
+            String technology
+    ) {
+        this.technology = technology;
+    }
+
+    public String getLevel() {
+        return level;
+    }
+
+    public void setLevel(
+            String level
+    ) {
+        this.level = level;
+    }
+
+    public Integer getCount() {
+        return count;
+    }
+
+    public void setCount(
+            Integer count
+    ) {
+        this.count = count;
     }
 }

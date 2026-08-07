@@ -19,7 +19,18 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public User registerUser(User user) {
+    public User registerUser(
+            User user
+    ) {
+
+        if (userRepository.findByEmail(
+                user.getEmail()
+        ).isPresent()) {
+
+            throw new IllegalArgumentException(
+                    "Email already registered. Please login."
+            );
+        }
 
         user.setPassword(
                 passwordEncoder.encode(
@@ -27,6 +38,15 @@ public class UserService {
                 )
         );
 
-        return userRepository.save(user);
+        if (user.getRole() == null) {
+
+            user.setRole(
+                    User.Role.CANDIDATE
+            );
+        }
+
+        return userRepository.save(
+                user
+        );
     }
 }

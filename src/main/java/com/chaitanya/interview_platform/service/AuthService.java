@@ -29,9 +29,7 @@ public class AuthService {
 
     public User authenticate(LoginRequest request) {
 
-        User user = userRepository.findByEmail(
-                        request.getEmail()
-                )
+        User user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() ->
                         new RuntimeException("User not found"));
 
@@ -49,43 +47,37 @@ public class AuthService {
 
     public User register(RegisterRequest request) {
 
-        if (userRepository.findByEmail(
-                request.getEmail()
-        ).isPresent()) {
-
-            throw new RuntimeException(
-                    "Email already exists"
-            );
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new RuntimeException("Email already exists");
         }
 
-        if (!request.getPassword().equals(
-                request.getConfirmPassword()
-        )) {
-
-            throw new RuntimeException(
-                    "Passwords do not match"
-            );
+        if (!request.getPassword().equals(request.getConfirmPassword())) {
+            throw new RuntimeException("Passwords do not match");
         }
 
         User user = new User();
 
-        user.setFullName(
-                request.getFullName()
-        );
-
-        user.setEmail(
-                request.getEmail()
-        );
-
+        user.setFullName(request.getFullName());
+        user.setEmail(request.getEmail());
         user.setPassword(
-                passwordEncoder.encode(
-                        request.getPassword()
-                )
+                passwordEncoder.encode(request.getPassword())
         );
 
-        user.setRole(
-                User.Role.CANDIDATE
-        );
+        // Default role
+        User.Role role = User.Role.CANDIDATE;
+
+        // Use selected role if provided
+        if (request.getRole() != null && !request.getRole().isBlank()) {
+            try {
+                role = User.Role.valueOf(
+                        request.getRole().toUpperCase()
+                );
+            } catch (IllegalArgumentException e) {
+                throw new RuntimeException("Invalid role");
+            }
+        }
+
+        user.setRole(role);
 
         return userRepository.save(user);
     }

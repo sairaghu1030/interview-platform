@@ -6,6 +6,7 @@ public class RegisterRequest {
     private String email;
     private String password;
     private String confirmPassword;
+    private String role;
 
     public RegisterRequest() {
     }
@@ -40,5 +41,13 @@ public class RegisterRequest {
 
     public void setConfirmPassword(String confirmPassword) {
         this.confirmPassword = confirmPassword;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

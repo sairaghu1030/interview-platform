@@ -30,36 +30,37 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+
+        String path = request.getServletPath();
+
+        return path.startsWith("/api/auth/")
+                || path.startsWith("/swagger-ui")
+                || path.startsWith("/v3/api-docs")
+                || path.equals("/swagger-ui.html");
+    }
+
+    @Override
     protected void doFilterInternal(
             HttpServletRequest request,
             HttpServletResponse response,
             FilterChain filterChain
     ) throws ServletException, IOException {
 
-        String authHeader =
-                request.getHeader("Authorization");
+        String authHeader = request.getHeader("Authorization");
 
-        if (authHeader == null ||
-                !authHeader.startsWith("Bearer ")) {
-
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
         }
 
         try {
 
-            String token =
-                    authHeader.substring(7);
+            String token = authHeader.substring(7);
 
-            String email =
-                    jwtService.extractEmail(token);
+            String email = jwtService.extractEmail(token);
 
-            System.out.println(
-                    "JWT EMAIL = " + email
-            );
-
-            var user =
-                    userRepository.findByEmail(email);
+            var user = userRepository.findByEmail(email);
 
             if (user.isPresent()) {
 
@@ -69,50 +70,25 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                                 null,
                                 List.of(
                                         new SimpleGrantedAuthority(
-                                                "ROLE_" +
-                                                        user.get().getRole()
+                                                "ROLE_" + user.get().getRole()
                                         )
                                 )
                         );
 
                 SecurityContextHolder
                         .getContext()
-                        .setAuthentication(
-                                authentication
-                        );
-
-                System.out.println(
-                        "AUTHENTICATION SET SUCCESSFULLY"
-                );
-
-            } else {
-
-                System.out.println(
-                        "USER NOT FOUND IN DATABASE"
-                );
+                        .setAuthentication(authentication);
             }
 
         } catch (ExpiredJwtException e) {
-
-            System.out.println(
-                    "JWT TOKEN EXPIRED"
-            );
 
             SecurityContextHolder.clearContext();
 
         } catch (Exception e) {
 
-            System.out.println(
-                    "JWT ERROR: " +
-                            e.getMessage()
-            );
-
             SecurityContextHolder.clearContext();
         }
 
-        filterChain.doFilter(
-                request,
-                response
-        );
+        filterChain.doFilter(request, response);
     }
 }
